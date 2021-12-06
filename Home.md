@@ -7,6 +7,5 @@ The purpose of the DHP APIs is to enable interoperability between Healthcare pro
 
 While the focus of this project is to bring forth interoperability by standardising the provider-consumer interfaces, we have envisioned a layered architecture that sets out to tie multiple layers together to bring to life the aforementioned use-cases.
 
-![DHP Network Architecture](https://drive.google.com/file/d/17PnMwZW1CS1Zo6ITGzzbHQL_BqT2YH9M/view?usp=sharing)
 
 # Design Principles
