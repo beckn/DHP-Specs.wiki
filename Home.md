@@ -24,3 +24,6 @@ This layer is the actual backend microservices that implements the API specifica
 This layer is the user facing layer and form the UI/UX for the end-user.
 
 # Design Principles [TBD]
+
+# Acknowledgments
+The DHP specs are extended from the [Beckn protocol](https://becknprotocol.io/). 
