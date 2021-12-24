@@ -1,6 +1,6 @@
 # Introduction
 
-# Enabling Telemedicine using DHP
+# Enabling Ambulance Booking using DHP
 
 ## Flow Diagrams
 
