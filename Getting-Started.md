@@ -1,4 +1,6 @@
 # Introduction
+This document provides instructions to get started with DHP specs for various healthcare scenarios. The idea of the document is to provide the reader enough examples so that setting up applications using DHP specs becomes easy. We'll try to cover as many different use-cases as possible in this document, however this is not an exhaustive set and the expectation is that one can extrapolate and enable many more healthcare use-cases using the DHP specs. 
+
 
 # Enabling Ambulance Booking using DHP
 
@@ -10,5 +12,4 @@
 
 # Enabling Physical Consult using DHP [TBD]
 
-# Enabling Ambulance Booking using DHP [TBD]
-
+# Enabling Telemedicine using DHP [TBD]
