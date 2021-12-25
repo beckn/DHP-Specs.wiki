@@ -3,8 +3,18 @@ This document provides instructions to get started with DHP specs for various he
 
 
 # [Use-case I]: Enabling Ambulance Booking using DHP
+Booking an ambulance is an important and a very fundamental use-case in healthcare. It can be easily enabled through the DHP specs as follows.
+
 
 ## Flow Diagrams
+
+* Search for an ambulance
+This comprises of the search and on_search API and is broken down into two steps as follows:
+
+![](https://drive.google.com/uc?export=view&id=13BphaCymfEJk_8x74154Q6ZvOOByDWxq)
+
+![](https://drive.google.com/uc?export=view&id=1IpdQ23u-Qp2llS3yZNDMWES1SY54IJ-f)
+
 
 ## Sample API Request & Response
 
