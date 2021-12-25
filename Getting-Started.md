@@ -34,10 +34,14 @@ The terms for placing the orders are returned here once the order is initialized
 The user confirms the booking of the Ambulance by agreeing to the terms mentioned in the previous step.
 
 ### Tracking the Status of the Ambulance
-
+![](https://drive.google.com/uc?export=view&id=1fYDpcN9SqWYW3p5JvBn8QaD-1u2PqOM7)
 
 The user can track the status of the Ambulance by using the status API.
 
+
+![](https://drive.google.com/uc?export=view&id=1I-rJIny9HGqa0PqCAxGuUM2HaBwawgtP)
+
+Optionally, if there is a tracking link provided by the provider then the user can track the exact location using the track API.
 
 ## Sample API Request & Response
 
