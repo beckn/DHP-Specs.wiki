@@ -8,12 +8,35 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 
 ## Flow Diagrams
 
-* Search for an ambulance
+### Search for an ambulance
 This comprises of the search and on_search API and is broken down into two steps as follows:
 
 ![](https://drive.google.com/uc?export=view&id=13BphaCymfEJk_8x74154Q6ZvOOByDWxq)
 
 ![](https://drive.google.com/uc?export=view&id=1IpdQ23u-Qp2llS3yZNDMWES1SY54IJ-f)
+
+### Booking an Ambulance
+This comprises of three steps
+
+#### Selection of Ambulance
+![](https://drive.google.com/uc?export=view&id=151lwPOaEw4uaJbsFSwQhHwyXM_ghxjHP)
+
+The on_select API returns the quotation of the catalogue entries, i.e., Ambulance + any other products/services that the user has selected.
+
+#### Initialization of Order for Booking the Ambulance
+![](https://drive.google.com/uc?export=view&id=13iOChNb0Pi3WZYLhRlBrQeopFOliD2Ip)
+
+The terms for placing the orders are returned here once the order is initialized.
+
+#### Confirmation of Order
+![](https://drive.google.com/uc?export=view&id=1UFr5UjFbqFztzE6Qo7WRLbFl4NuQRLVy)
+
+The user confirms the booking of the Ambulance by agreeing to the terms mentioned in the previous step.
+
+### Tracking the Status of the Ambulance
+
+
+The user can track the status of the Ambulance by using the status API.
 
 
 ## Sample API Request & Response
