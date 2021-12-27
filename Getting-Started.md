@@ -441,6 +441,43 @@ post:
 
 ## Gateway Setup [TBD]
 
-# Use-case II: Enabling Physical Consult using DHP [TBD]
+# Use-case II: Enabling Physical Consult using DHP
+Enabling booking doctor slots is an important functionality of any Healthcare system and it forms one of the core use-case that DHP enables as follows.
+
+## Flow Diagrams
+
+### Search for an doctor
+This comprises of the search and on_search API and is broken down into two steps as follows:
+
+![](https://drive.google.com/uc?export=view&id=1lYT1DgpOeLUU15cVMCDyOXRl1kctZIdl)
+
+![](https://drive.google.com/uc?export=view&id=1CszeruG_7GfP2YNmoyTeKO14tTCl3dUT)
+
+### Booking a Doctor's slot
+This comprises of three steps
+
+#### Selection of the doctor to receive consultation price
+![](https://drive.google.com/uc?export=view&id=1GTGsm9nreAhFLx-3byaYLzc1ch1XHvgJ)
+
+The on_select API returns the quotation of the catalogue entries, i.e., Consultation + any other products/services that the user has selected.
+
+#### Initialization of Order for Booking the Doctor's Slot
+![](https://drive.google.com/uc?export=view&id=1uB2x_vxQviVF3E_wm37ilJV36HO1i7SM)
+
+The terms for placing the orders are returned here once the order is initialized.
+
+#### Confirmation of Order
+![](https://drive.google.com/uc?export=view&id=17I9nu_56NAHcXvVl2Am9cLlSxnXqOZWp)
+
+The user confirms the booking of the Doctor's appointment by agreeing to the terms mentioned in the previous step.
+
+### Tracking the Status of the Appointment Fulfillment
+![](https://drive.google.com/uc?export=view&id=1b5r824ju-wyNGNYAW_VdAPx1mfG2n2-i)
+
+The user can track the status of the appointment by using the status API.
+
+
+## Sample API Request & Response
+ 
 
 # Use-case III: Enabling Telemedicine using DHP [TBD]
