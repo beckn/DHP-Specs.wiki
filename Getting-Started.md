@@ -478,6 +478,59 @@ The user can track the status of the appointment by using the status API.
 
 
 ## Sample API Request & Response
- 
+
+### search
+
+```yaml
+
+```
+
+### on_search
+
+```yaml
+```
+
+### select
+
+```yaml
+```
+
+### on_select
+
+```yaml
+```
+
+### init
+
+```yaml
+```
+
+### on_init
+
+```yaml
+```
+
+### confirm
+
+```yaml
+```
+
+### on_confirm
+
+
+```yaml
+```
+
+### status
+
+
+```yaml
+```
+
+### on_status
+
+
+```yaml
+```
 
 # Use-case III: Enabling Telemedicine using DHP [TBD]
