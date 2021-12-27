@@ -480,29 +480,278 @@ The user can track the status of the appointment by using the status API.
 ## Sample API Request & Response
 
 ### search
+Search for a cardiologist with 5+ years of experience and who can speak Kannada
 
 ```yaml
+post:
+  tags:
+    - DHP Provider Platform
+    - DHP Gateway (DG)
+  description: Search for services by intent
+  requestBody:
+    description: DHP-Consumer Platform searches for healthcare services/product
+    content:
+      context:
+        domain: 'nic2008:86909'
+        country: IND
+        city: 'std:080'
+        action: search
+        core_version: 0.9.3
+        ./dhp.dhp_version: 0.7.1
+        message_id: 8ad631e4-01e7-44e1-a999-db41ef0ae4f6
+        timestamp: '2021-11-23T10:00:40.065Z'
+      message:
+       intent:
+      category:
+       descriptor:
+        code: CARDIOLOGY
+      fulfillment:
+       person:
+        tags:
+          ./dhp-0_7_1.exp: gt 5Y
+          ./dhp-0_7_1.lang: kan               
 
 ```
 
 ### on_search
+ Catalog of Doctors with their availability schedule for Consultation:
 
 ```yaml
+post:
+  tags:
+    - DHP Consumer Platform
+    - DHP Gateway (DG)
+  description: Send catalog
+  requestBody:
+    description: Sends catalog of healthcare services & products as a response to /search
+    content:
+      context:
+        domain: nic2004:85110
+        country: IND
+        city: std:080
+        action: on_search
+        core_version: 0.7.1
+        message_id: 85a422c4-2867-4d72-b5f5-d31588e2f7c5
+        timestamp: '2021-03-23T10:00:40.065Z'
+      message:
+        catalog:
+          descriptor:
+            name: Practo
+          providers:
+            - id: 289edce4-d002-4962-b311-4c025e22b4f6
+              descriptor:
+                name: MAX Hospitals
+              categories:
+                - id: '1'
+                  descriptor:
+                    name: OPD
+                - id: '2'
+                  descriptor:
+                    name: Diagnostics
+                - id: '3'
+                  descriptor:
+                    name: Emergency
+              fulfillments:
+                - id: '1'
+                  type: IN_PERSON_CONSULT
+                  person:
+                    id: '1'
+                    name: Dr Asthana
+                    gender: male
+                    image: https://image/of/person.png
+                    cred: uhiId:237402938409485039850935
+                  start:
+                    time:
+                      timestamp: T10:00Z
+                  end:
+                    time:
+                      timestamp: T10:15Z
+                - id: '2'
+                  type: IN_PERSON_CONSULT
+                  person:
+                    id: '1'
+                    name: Dr Asthana
+                    gender: male
+                    image: https://image/of/person.png
+                    cred: uhiId:237402938409485039850935
+                  start:
+                    time:
+                      timestamp: T10:15Z
+                  end:
+                    time:
+                      timestamp: T10:30Z
+                - id: '3'
+                  type: IN_PERSON_CONSULT
+                  person:
+                    id: '1'
+                    name: Dr Bhargava
+                    gender: female
+                    image: https://image/of/person.png
+                    cred: uhiId:237402938409485039850935
+                  start:
+                    time:
+                      timestamp: T10:00Z
+                  end:
+                    time:
+                      timestamp: T10:15Z
+                - id: '4'
+                  type: IN_PERSON_CONSULT
+                  person:
+                    id: '1'
+                    name: Dr Bhargava
+                    gender: female
+                    image: https://image/of/person.png
+                    cred: uhiId:237402938409485039850935
+                  start:
+                    time:
+                      timestamp: T10:15Z
+                  end:
+                    time:
+                      timestamp: T10:30Z
+              items:
+                - id: '1'
+                  descriptor:
+                    name: Consultation
+                  category_id: '1'
+                  fulfillment_id: '1'
+                - id: '1'
+                  descriptor:
+                    name: Consultation
+                  category_id: '1'
+                  fulfillment_id: '2'
+                - id: '1'
+                  descriptor:
+                    name: Consultation
+                  category_id: '1'
+                  fulfillment_id: '3'
+                - id: '1'
+                  descriptor:
+                    name: Consultation
+                  category_id: '1'
+                  fulfillment_id: '4'
+
 ```
 
 ### select
 
 ```yaml
+post:
+  tags:
+    - DHP Provider Platform
+  description: Select items from the catalog and build your order
+  requestBody:
+    description: Selection of various products/services as part of order
+    content:
+      context:
+        domain: nic2004:85110
+        country: IND
+        city: std:080
+        action: select
+        core_version: 0.7.1
+        message_id: 85a422c4-2867-4d72-b5f5-d31588e2f7c5
+        timestamp: '2021-03-23T10:00:40.065Z'
+      message:
+        order:
+          provider:
+            id: '1'
+          items:
+            - id: '1'
+              fulfillment_id: '2'
 ```
 
 ### on_select
 
 ```yaml
+post:
+  tags:
+    - DHP Consumer Platform
+  description: Send draft order object with quoted price for selected items
+  requestBody:
+    description: Draft order object with price quotation
+    content:
+      context:
+        domain: nic2004:85110
+        country: IND
+        city: std:080
+        action: select
+        core_version: 0.7.1
+        message_id: 85a422c4-2867-4d72-b5f5-d31588e2f7c5
+        timestamp: '2021-03-23T10:00:40.065Z'
+      message:
+        order:
+          provider:
+            id: '1'
+            descriptor:
+              name: MAX Hospitals
+          items:
+            - id: '1'
+              descriptor:
+                name: Consultation
+              fulfillment_id: '2'
+              provider_id: '1'
+          fulfillment:
+            id: '2'
+            type: IN_PERSON_CONSULT
+            person:
+              id: '1'
+              name: Dr Asthana
+              gender: male
+              image: https://image/of/doctor.png
+              cred: uhiId:237402938409485039850935
+            time:
+              range:
+                start: T10:15Z
+                end: T10:30Z
+          quote:
+            price:
+              currency: INR
+              value: '110'
+              breakup:
+                - ./dhp-0_7_1.consultation: '100'
+                - ./dhp-0_7_1.cgst: '5'
+                - ./dhp-0_7_1.sgst: '5'
+
 ```
 
 ### init
 
 ```yaml
+post:
+  tags:
+    - DHP Provider Platform
+  description: Initialize an order by providing billing and/or shipping details
+  requestBody:
+    description: Initialization of the order once quote is agreed
+    content:
+      context:
+        domain: nic2004:85110
+        country: IND
+        city: std:080
+        action: init
+        core_version: 0.7.1
+        message_id: 85a422c4-2867-4d72-b5f5-d31588e2f7c5
+        timestamp: '2021-03-23T10:00:40.065Z'
+      message:
+        order:
+          provider:
+            id: '1'
+          items:
+            - id: '1'
+              fulfillment_id: '2'
+          billing:
+            name: John Doe
+            address:
+              door: '12'
+              building: Salarpuria Greenage
+              street: No 7, Hosur Road
+              area_code: '560068'
+            email: john.doe@example.com
+            phone: +91-9999999999
+          fulfillment:
+            customer:
+              id: 61-8787-9274-4422
+              cred: example@ndhm
+
 ```
 
 ### on_init
