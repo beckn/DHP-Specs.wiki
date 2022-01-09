@@ -2,7 +2,7 @@
 This document provides instructions to get started with DHP specs for various healthcare scenarios. The idea of the document is to provide the reader enough examples so that setting up applications using DHP specs becomes easy. We'll try to cover as many different use-cases as possible in this document, however this is not an exhaustive set and the expectation is that one can extrapolate and enable many more healthcare use-cases using the DHP specs. 
 
 
-# Enabling Physical Consult using DHP
+# Enabling Digital Consult using DHP
 Enabling booking doctor slots for telemedicine is an important functionality of any Healthcare system and it forms one of the core use-case that DHP enables as follows.
 
 ## Flow Diagrams
