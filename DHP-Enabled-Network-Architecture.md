@@ -2,7 +2,7 @@
 # Introduction
 The purpose of the DHP APIs is to enable interoperability between Healthcare provider (doctors, paramedical, health facilities, etc.) and Healthcare consumers. The idea is to enable various use-cases in the healthcare domain, be it telemedicine, hospital discovery, or ambulance service. The driving philosophy is to empower the providers and the consumers by providing them with DHP-enabled applications that can converse with each other regardless of the provider of the application. 
 
-## Layered Design
+# Layered Design
 
 While the focus of this project is to bring forth interoperability by standardising the provider-consumer interfaces, we have envisioned a layered architecture of a DHP-enabled ecosystem that sets out to tie multiple layers together to bring to life the aforementioned use-cases.
 
@@ -35,8 +35,5 @@ This layer can consist of all optional value-added services and functional regis
 
 This the layer where all the healthcare consumer platforms, healthcare provider platforms exist. Applications on these layers implement the DHP Specification adapted for a specific set of use cases on a network. These applications consume the services offered by the lower layers and provide a rich, integrated experience to the end-user. Applications can range from simple websites, to mobile apps, all the way to Health-as-a-service platforms. 
 
-
-# Design Principles [TBD]
-
 # Acknowledgments
-The DHP specs are adaptations of [Beckn protocol](https://becknprotocol.io/). 
+The DHP specs is an adaptation of [Beckn protocol](https://becknprotocol.io/) for the domain of Health and Wellness. 
