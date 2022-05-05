@@ -1,9 +1,8 @@
-# Introduction
-Welcome to the home page of the Decentralized Health Protocol (DHP) Open API Specifications. This page serves as the primary documentation of the DHP specs, high level architecture and other details.
 
- 
-# Network Architecture
+# Introduction
 The purpose of the DHP APIs is to enable interoperability between Healthcare provider (doctors, paramedical, health facilities, etc.) and Healthcare consumers. The idea is to enable various use-cases in the healthcare domain, be it telemedicine, hospital discovery, or ambulance service. The driving philosophy is to empower the providers and the consumers by providing them with DHP-enabled applications that can converse with each other regardless of the provider of the application. 
+
+## Layered Design
 
 While the focus of this project is to bring forth interoperability by standardising the provider-consumer interfaces, we have envisioned a layered architecture of a DHP-enabled ecosystem that sets out to tie multiple layers together to bring to life the aforementioned use-cases.
 
