@@ -2,7 +2,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 
 ## Discovery Flows
 
-### Searching for BPPs that offer ambulance service providers on a DHP-enabled network
+### Searching for BPPs that offer ambulance service providers on a DHP-enabled network (search)
 ```
 {
     "context": {
@@ -19,7 +19,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 }
 ```
 
-### Searching for ambulance services that can do an emergency pickup from a specific location
+### Searching for ambulance services that can do an emergency pickup from a specific location (search)
 
 ```
 {
@@ -49,7 +49,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
     }
 }
 ```
-### Searching for ambulance services that can do a pickup from a specific location and drop to a specific healthcare facility
+### Searching for ambulance services that can do a pickup from a specific location and drop to a specific healthcare facility (search)
 
 ```
 {
@@ -89,7 +89,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 }
 ```
 
-## Publishing a catalog of Ambulance Services upon receiving a search intent
+### Publishing a catalog of Ambulance Services upon receiving a search intent (on_search)
 
 ```
 {
