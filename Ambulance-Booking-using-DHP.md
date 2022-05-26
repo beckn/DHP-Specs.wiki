@@ -1,49 +1,63 @@
-# Introduction
-This document provides instructions to get started with DHP specs for various healthcare scenarios. The idea of the document is to provide the reader enough examples so that setting up applications using DHP specs becomes easy. We'll try to cover as many different use-cases as possible in this document, however this is not an exhaustive set and the expectation is that one can extrapolate and enable many more healthcare use-cases using the DHP specs. 
-
-
-# Enabling Ambulance Booking using DHP
+# Ambulance Booking using DHP
 Booking an ambulance is an important and a very fundamental use-case in healthcare. It can be easily enabled through the DHP specs as follows.
 
+## Discovery Flows
 
-## Flow Diagrams
+### Searching for BPPs that offer ambulance service providers on a DHP-enabled network
 
-### Search for an ambulance
-This comprises of the search and on_search API and is broken down into two steps as follows:
+```
+{
+    "context": {
+	"domain": "dhp:ambulance",
+	"country": "IND",
+	"city": "std:080",
+	"action": "search",
+	"core_version": "0.9.3",
+	"bap_id": "https://example-bap.com/",
+	"bap_uri": "https://api.example-bap.com/dhp/v0/",
+	"message_id": "5ac3dd78-829e-4c7d-9139-a15adbb582cc",
+	"timestamp": "2021-03-23T10:00:40.065Z"
+    }
+}
+```
 
-![](https://drive.google.com/uc?export=view&id=13BphaCymfEJk_8x74154Q6ZvOOByDWxq)
+### Searching for ambulance services that can do an emergency pickup from a specific location
 
-![](https://drive.google.com/uc?export=view&id=1IpdQ23u-Qp2llS3yZNDMWES1SY54IJ-f)
+```
+{
+    "context": {
+	"domain": "dhp:ambulance",
+	"country": "IND",
+	"city": "std:080",
+	"action": "search",
+	"core_version": "0.9.3",
+	"bap_id": "https://example-bap.com/",
+	"bap_uri": "https://api.example-bap.com/dhp/v0/",
+	"message_id": "5ac3dd78-829e-4c7d-9139-a15adbb582cc",
+	"timestamp": "2021-03-23T10:00:40.065Z"
+    },
+    "message" : {
+        "fulfillment" : {
+            "type" : "EMERGENCY-PICKUP",
+            "start" : {
+                "location" : {
+                    "gps" : "22.938749, 77.9872932",
+                    "address" : {
+                        "full" : "No 7, Buck Street, 22nd Cross, 7th Avenue, Banglore, 560068"
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
-### Booking an Ambulance
-This comprises of three steps
 
-#### Selection of Ambulance
-![](https://drive.google.com/uc?export=view&id=151lwPOaEw4uaJbsFSwQhHwyXM_ghxjHP)
+## Booking Flows
 
-The on_select API returns the quotation of the catalogue entries, i.e., Ambulance + any other products/services that the user has selected.
+## Fulfillment Flows
 
-#### Initialization of Order for Booking the Ambulance
-![](https://drive.google.com/uc?export=view&id=13iOChNb0Pi3WZYLhRlBrQeopFOliD2Ip)
-
-The terms for placing the orders are returned here once the order is initialized.
-
-#### Confirmation of Order
-![](https://drive.google.com/uc?export=view&id=1UFr5UjFbqFztzE6Qo7WRLbFl4NuQRLVy)
-
-The user confirms the booking of the Ambulance by agreeing to the terms mentioned in the previous step.
-
-### Tracking the Status of the Ambulance
-![](https://drive.google.com/uc?export=view&id=1fYDpcN9SqWYW3p5JvBn8QaD-1u2PqOM7)
-
-The user can track the status of the Ambulance by using the status API.
-
-
-![](https://drive.google.com/uc?export=view&id=1I-rJIny9HGqa0PqCAxGuUM2HaBwawgtP)
-
-Optionally, if there is a tracking link provided by the provider then the user can track the exact location using the track API.
-
-## Sample API Request & Response
+## Post-fulfillment Flows
 
 ### search
 
@@ -62,7 +76,6 @@ post:
         city: 'std:080'
         action: search
         core_version: 0.9.3
-        ./dhp.dhp_version: 0.7.1
         message_id: 8ad631e4-01e7-44e1-a999-db41ef0ae4f6
         timestamp: '2021-11-23T10:00:40.065Z'
       message:
