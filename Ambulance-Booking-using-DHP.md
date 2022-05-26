@@ -1,4 +1,3 @@
-# Ambulance Booking using DHP
 Booking an ambulance is an important and a very fundamental use-case in healthcare. It can be easily enabled through the DHP specs as follows.
 
 ## Discovery Flows
