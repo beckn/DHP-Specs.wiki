@@ -226,6 +226,7 @@ User logs into an EUA and searches for diagnostic services based on diagnostic t
        }
    }
 }
+```
 #### 8. Search Diagnostic Test by passing multiple-parameters
 User logs into the EUA and searches for the diagnostic service by passing more than one parameter for example, 
 - The user can also select whether the user wants the specimen sample for lab test be collected by an agent At-Home. 
