@@ -193,23 +193,49 @@ User logs into an EUA and searches for diagnostic services based on diagnostic t
        "intent": {
            "item": {
               "descriptor": {
-                   "code": "58410-2"
+                   "code": "76629-5"
                }
            }
        }
    }
 }
 ```
+<code> *Comment: In this example LIONC code for Blood Sugar Level is used </code>
 
-
-### 7. Search Diagnostic Test by passing multiple-parameters
+#### 7. Search by Diagnostic Facility Rating
+ User logs into an EUA and searches for a diagnostic facility by its rating.
+  
+  ```json
+{
+   "context": {
+       "domain": "dhp:diagnostics",
+       "country": "IND",
+       "city": "std:080",
+       "action": "search",
+       "core_version": "0.7.1",
+       "bap_id": "exampleapp.io",
+       "bap_uri": "https://api.exampleapp.io/dhp/v0/",
+       "message_id": "5ac3dd78-829e-4c7d-9139-a15adbb582cc",
+       "timestamp": "2021-03-23T10:00:40.065Z"
+   },
+   "message": {
+       "intent": {
+           "provider": {
+                "rating" : 4
+           }
+       }
+   }
+}
+#### 8. Search Diagnostic Test by passing multiple-parameters
 User logs into the EUA and searches for the diagnostic service by passing more than one parameter for example, 
 - The user can also select whether the user wants the specimen sample for lab test be collected by an agent At-Home. 
 - The user can also search for nearby diagnostics services.
 
-#### 7.1. Search by Lab Sample Collection: Walk-In, At-Home Collection
+#### 8.1. Search by Lab Sample Collection: Walk-In, At-Home Collection
 User logs into the EUA and selects whether the specimen sample collection would be At-Home Collection by the Agent or Walk-In.
 
+##### AT-HOME-TEST
+Request Body:
  ```json
 {
    "context":{
@@ -237,9 +263,40 @@ User logs into the EUA and selects whether the specimen sample collection would 
    }
 }
 ```
-#### 7.2. Search for Nearby Diagnostic Services
+
+##### WALK-IN
+Request Body:
+ ```json
+{
+   "context":{
+      "domain":"dhp:diagnostics",
+      "country":"IND",
+      "city":"std:080",
+      "action":"search",
+      "core_version":"0.7.1",
+      "bap_id":"exampleapp.io",
+      "bap_uri":"https://api.exampleapp.io/dhp/v0/",
+      "message_id":"5ac3dd78-829e-4c7d-9139-a15adbb582cc",
+      "timestamp":"2021-03-23T10:00:40.065Z"
+   },
+   "message":{
+      "intent":{
+         "item":{
+            "descriptor":{
+               "name":"Blood Sugar Level"
+            }
+         }
+      }
+   },
+   "fulfillment":{
+      "type":"WALK-IN"
+   }
+}
+```
+#### 8.2. Search for Nearby Diagnostic Services
 User logs into the EUA and searches for diagnostic services in his/her/their vicinity.
 
+Request Body:
  ```json
 {
    "context":{
@@ -560,7 +617,6 @@ Request Body:
   },
   "message": {
     "order": {
-    "state": "SELECTED",
      "provider": {
         "id": "289edce4-d002-4962-b311-4c025e22b4f6"
       },
@@ -573,6 +629,39 @@ Request Body:
     }
   }
 }
+```
+
+#### Add/Remove offer in cart
+Use logs into the EUA and adds/remove offer in cart
+
+Request Body:
+``` json
+	{
+		"context": {
+			"domain": "dhp:diagnostics",
+			"country": "IND",
+			"city": "std:080",
+			"action": "select",
+			"core_version": "0.7.1",
+			"bap_id": "exampleapp.io/",
+			"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+			"bpp_id": "examplehspa.io",
+			"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+			"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+			"timestamp": "2021-03-23T10:00:40.065Z"
+		},
+		"message": {
+			"order": {
+				"provider": {
+					"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+				},
+				"offers": [{
+					"id": "offer_1"
+				}]
+			}
+		}
+	}
+
 ```
 
 ### On_Select
@@ -802,7 +891,7 @@ Response Body:
 }
 ```
 ### Init 
-#### Book diagnostic service with patient details & billing details
+#### Book diagnostic service with patient & billing details
 
 The user accepts the quote and initialises the order by providing patient/customer and billing details.
 
@@ -825,8 +914,7 @@ Request Body:
 	},
 	"message": {
 		"order": {
-			"state": "INITIATED",
-			"provider": {
+	  	     "provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
 			},
 			"items": [{
@@ -1168,9 +1256,9 @@ Response Body:
 }
 ```
 
-### Confirm Use case 1: Confirm the diagnostic test with the provided order & payment terms
-
-The user accepts the payment and related terms and confirms the order through the EUA.
+### Confirm 
+#### Confirm the diagnostic test with the provided order & payment terms
+User accepts the payment and related terms and confirms the order through the EUA.
 
 Request Body:
 ``` json
@@ -1191,8 +1279,7 @@ Request Body:
 	"message": {
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-			"state": "CONFIRMED",
-			"providers": [{
+	                  "providers": [{
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -1430,6 +1517,8 @@ Response Body:
 ```
 
 ### Status
+User logs into the EUA to view the status of the order.
+
 Request Body:
 ``` json
 {
@@ -1452,6 +1541,7 @@ Request Body:
 
 ``` 
 ### On_Status
+The HSPA returns the status of the order.
 Response Body:
 
 ``` json
@@ -1525,6 +1615,557 @@ Response Body:
 				"end": {
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
+					}
+				},
+				"customer": {
+					"id": "61-8787-9274-4422",
+					"cred": "example@ndhm"
+				},
+				"contact": {
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+
+				}
+			}],
+			"quote": {
+				"price": {
+					"value": "1500",
+					"currency": "INR"
+				},
+				"breakup": [{
+						"title": "Fasting Blood Sugar Test",
+						"price": {
+							"value": "1000",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "CGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "SGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "At-HOME Test Fee",
+						"price": {
+							"value": "400",
+							"currency": "INR"
+						}
+					}
+				],
+				"billing": {
+					"name": "Ankita Dev",
+					"address": {
+						"door": "123A",
+						"name": "Datya Apartments",
+						"locality": "Jayanagar",
+						"city": "bangalore",
+						"state": "Karnataka",
+						"country": "India",
+						"area_code": "560036"
+					},
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+				},
+				"payment": {
+					"type": "ON-FULFILLMENT",
+					"params": {
+						"amount": "1500",
+						"currency": "INR"
+					},
+					"status": "NOT-PAID"
+				}
+			}
+		}
+	}
+}
+```
+### Rating 
+#### Rating Diagnostic Service Provider
+User can rate the Dianostic provider using EUA.
+
+Request Body:
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "rating",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+	"message": {
+        "rating_category":"provider",
+        "id": "289edce4-d002-4962-b311-4c025e22b4f6",
+        "value": 5
+    }
+}
+
+```
+
+### On_Rating Acknowledgement returned by HSPA
+
+Response Body:
+
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "on_rating",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+       "message": {
+        "rating_ack": true
+    }
+}
+
+```
+### Cancel
+#### Cancellation of Order
+User logs into the EUA to Cancel order using order ID.
+
+Request Body:
+
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "cancel",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+    "message": {
+        "order_id": "e0e0363d-78ed-4532-a641-6a5a8942bea9"
+    }
+}
+
+```
+#### Cancellation with Reason
+User logs into the EUA to cancel order with reason.
+
+Request Body:
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "cancel",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+   "message": {
+        "order_id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+        "cancellation_reason_id": "reason_3"
+    }
+}
+
+```
+### On_Cancel
+HSPA returns cancelled order information.
+
+Response Body:
+
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "on_cancel",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+	"message": {
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"state": "CANCELLED",
+			"providers": [{
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
+				"descriptor": {
+					"name": "Niddhi Diagnostics Jayanagar"
+				},
+				"locations": [{
+					"id": "niddhi-jaynagar",
+					"gps": "22.343434,77.4534353",
+					"address": {
+						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
+					}
+				}]
+			}],
+			"categories": [{
+				"id": "lab",
+				"descriptor": {
+					"name": "Lab"
+				}
+			}],
+			"items": [{
+				"id": "2",
+				"descriptor": {
+					"name": "Fasting Blood Sugar Test",
+					"code": "<code>"
+				},
+				"category_id": "lab",
+				"fulfillment_id": "2",
+				"price": {
+					"currency": "INR",
+					"value": "1000"
+				},
+				"quantity": {
+					"available": "1"
+				}
+			}],
+			"fulfillments": [{
+				"id": "2",
+				"type": "AT-HOME-TEST",
+				"agent": {
+					"id": "uhi://hpr?id=6486",
+					"name": "Shruthi",
+					"gender": "Female",
+					"image": "https://image/of/person.png"
+				},
+				"start": {
+					"time": {
+						"timestamp": "2022-04-20T08:00:00Z+5:30"
+					}
+				},
+				"end": {
+					"time": {
+						"timestamp": "2022-04-20T18:00:00Z+5:30"
+					}
+				},
+				"customer": {
+					"id": "61-8787-9274-4422",
+					"cred": "example@ndhm"
+				},
+				"contact": {
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+
+				}
+			}],
+			"quote": {
+				"price": {
+					"value": "1500",
+					"currency": "INR"
+				},
+				"breakup": [{
+						"title": "Fasting Blood Sugar Test",
+						"price": {
+							"value": "1000",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "CGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "SGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "At-HOME Test Fee",
+						"price": {
+							"value": "400",
+							"currency": "INR"
+						}
+					}
+				],
+				"billing": {
+					"name": "Ankita Dev",
+					"address": {
+						"door": "123A",
+						"name": "Datya Apartments",
+						"locality": "Jayanagar",
+						"city": "bangalore",
+						"state": "Karnataka",
+						"country": "India",
+						"area_code": "560036"
+					},
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+				},
+				"payment": {
+					"type": "ON-FULFILLMENT",
+					"params": {
+						"amount": "1500",
+						"currency": "INR"
+					},
+					"status": "NOT-PAID"
+				}
+			}
+		}
+	}
+}
+```
+### Update 
+User logs into the EUA and reschedules the diagnostic service (order).
+
+Request Body:
+``` json
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "update",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+	"message": {
+		"update_target": "fulfillments",
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"descriptor": {
+				"name": "Example HSPA"
+			},
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+			},
+
+			"items": [{
+				"id": "2",
+				"descriptor": {
+					"name": "Fasting Blood Sugar Test",
+					"code": "<code>"
+				},
+				"category_id": "lab",
+				"fulfillment_id": "2",
+				"price": {
+					"currency": "INR",
+					"value": "1000"
+				},
+				"quantity": {
+					"available": "1"
+				}
+			}],
+			"fulfillments": [{
+				"id": "2",
+				"type": "AT-HOME-TEST",
+				"agent": {
+					"id": "uhi://hpr?id=6486",
+					"name": "Shruthi",
+					"gender": "Female",
+					"image": "https://image/of/person.png"
+				},
+				"start": {
+					"time": {
+						"timestamp": "2022-04-21T08:00:00Z+5:30"
+					}
+				},
+				"end": {
+					"time": {
+						"timestamp": "2022-04-21T18:00:00Z+5:30"
+					}
+				},
+				"customer": {
+					"id": "61-8787-9274-4422",
+					"cred": "example@ndhm"
+				},
+				"contact": {
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+
+				}
+
+			}],
+			"quote": {
+				"price": {
+					"value": "1500",
+					"currency": "INR"
+				},
+				"breakup": [{
+						"title": "Fasting Blood Sugar Test",
+						"price": {
+							"value": "1000",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "CGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "SGST @ 5%",
+						"price": {
+							"value": "50",
+							"currency": "INR"
+						}
+					},
+					{
+						"title": "At-HOME Test Fee",
+						"price": {
+							"value": "400",
+							"currency": "INR"
+						}
+					}
+				],
+				"billing": {
+					"name": "Ankita Dev",
+					"address": {
+						"door": "123A",
+						"name": "Datya Apartments",
+						"locality": "Jayanagar",
+						"city": "bangalore",
+						"state": "Karnataka",
+						"country": "India",
+						"area_code": "560036"
+					},
+					"email": "billed@example.com",
+					"phone": "+919876543210"
+				},
+				"payment": {
+					"uri": "https://api.bpp.com/pay?amt=INR:1500&txn_id=ksh87yriuro34iyr3p4&mode=upi&vpa=bpp@upi",
+					"tl_method": "http/get",
+					"params": {
+						"transaction_id": "ksh87yriuro34iyr3p4",
+						"amount": "1500",
+						"mode": "upi",
+						"vpa": "bpp@upi"
+					},
+					"type": "ON-ORDER",
+					"status": "PENDING"
+				}
+			}
+		}
+	}
+}
+	
+``` 
+### On_Update (reschedule after confirmed booking)
+
+Response Body:
+``` json
+
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "on_update",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+	"message": {
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"state": "UPDATED",
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
+				"descriptor": {
+					"name": "Niddhi Diagnostics Jayanagar"
+				},
+				"locations": [{
+					"id": "niddhi-jaynagar",
+					"gps": "22.343434,77.4534353",
+					"address": {
+						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
+					}
+				}]
+			},
+			"categories": [{
+				"id": "lab",
+				"descriptor": {
+					"name": "Lab"
+				}
+			}],
+			"items": [{
+				"id": "2",
+				"descriptor": {
+					"name": "Fasting Blood Sugar Test",
+					"code": "<code>"
+				},
+				"category_id": "lab",
+				"fulfillment_id": "2",
+				"price": {
+					"currency": "INR",
+					"value": "1000"
+				},
+				"quantity": {
+					"available": "1"
+				}
+			}],
+			"fulfillments": [{
+				"id": "2",
+				"type": "AT-HOME-TEST",
+				"agent": {
+					"id": "uhi://hpr?id=6486",
+					"name": "Shruthi",
+					"gender": "Female",
+					"image": "https://image/of/person.png"
+				},
+				"start": {
+					"time": {
+						"timestamp": "2022-04-21T08:00:00Z+5:30"
+					}
+				},
+				"end": {
+					"time": {
+						"timestamp": "2022-04-21T18:00:00Z+5:30"
 					}
 				},
 				"customer": {
