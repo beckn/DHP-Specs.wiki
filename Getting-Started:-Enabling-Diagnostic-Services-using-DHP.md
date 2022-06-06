@@ -69,7 +69,7 @@ The HSPA will consider all valid parameters that it receives and will send back 
 }
 ```
 
-  <code> *Comment: Here we have used Provider Id for denoting Facility Id* </code>
+  <code> *Comment: Provider Id has been used for denoting Facility Id* </code>
 
 #### 3. Search by Diagnostic Facility Category (Lab/Imaging) 
   User logs into an EUA and searches for the diagnostic facility based on facility category. 
