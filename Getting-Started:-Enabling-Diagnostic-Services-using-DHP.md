@@ -633,7 +633,7 @@ Request Body:
 ```
 
 #### Add/Remove offer in cart
-Use logs into the EUA and adds/remove offer in cart
+User logs into the EUA and adds/remove offer in cart
 
 Request Body:
 ``` json
