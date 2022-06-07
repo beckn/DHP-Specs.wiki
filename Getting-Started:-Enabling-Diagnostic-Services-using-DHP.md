@@ -892,7 +892,7 @@ Response Body:
 }
 ```
 ### Init 
-#### Book diagnostic service with patient & billing details
+#### Book diagnostic appointment with patient details & billing details for WALK-IN where user location information is not required.
 
 The user accepts the quote and initialises the order by providing patient/customer and billing details.
 
@@ -915,7 +915,7 @@ Request Body:
 	},
 	"message": {
 		"order": {
-	  	     "provider": {
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
 			},
 			"items": [{
@@ -948,6 +948,103 @@ Request Body:
 		}
 	}
 
+
+}
+```
+
+
+#### Book diagnostic appointment with patient, location & billing details for AT-HOME where user location information is required.
+
+Request Body:
+``` json
+{
+	"context": {
+		"domain": "dhp:diagnostics",
+		"country": "IND",
+		"city": "std:080",
+		"action": "init",
+		"core_version": "0.7.1",
+		"bap_id": "exampleapp.io/",
+		"bap_uri": "https://api.exampleapp.io/dhp/v0/",
+		"bpp_id": "examplehspa.io",
+		"bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+		"timestamp": "2021-03-23T10:00:40.065Z"
+	},
+	"message": {
+		"order": {
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+			},
+			"items": [{
+				"id": "2",
+				"fulfillment_id": "2"
+			}],
+
+
+			"billing": {
+				"name": "Ankita Dev",
+				"address": {
+					"door": "123A",
+					"name": "Datya Apartments",
+					"locality": "Jayanagar",
+					"city": "bangalore",
+					"state": "Karnataka",
+					"country": "India",
+					"area_code": "560036"
+				},
+				"email": "billed@example.com",
+				"phone": "+919876543210",
+				"fulfillment": {
+				    "id": "2",
+					"type": "AT-HOME",
+					"tracking": false,
+					"customer": {
+						"id": "61-8787-9274-4422",
+						"cred": "example@ndhm"
+					},
+					"start": {
+						"location": {
+							"id": "niddhi-diagnostic",
+							"descriptor": {
+								"name": "Niddhi Diagnostic Jainagar"
+							},
+							"gps": "12.9349377,77.6055586"
+						},
+						"time": {
+							"range": {
+								"start": "2021-06-18T07:09:30.000Z",
+								"end": "2021-06-18T07:10:30.000Z"
+							}
+						}
+
+					},
+					"end": {
+						"location": {
+							"gps": "12.914028, 77.638698",
+							"address": {
+								"door": "21A",
+								"name": "ABC Apartments",
+								"locality": "HSR Layout",
+								"city": "Bengaluru",
+								"state": "Karnataka",
+								"country": "India",
+								"area_code": "560102"
+							}
+						},
+						"time": {
+							"range": {
+								"start": "2021-06-18T07:11:36.212Z",
+								"end": "2021-06-18T07:12:36.212Z"
+							}
+						}
+
+					}
+				}
+			}
+
+		}
+	}
 
 }
 ```
@@ -1016,6 +1113,7 @@ Response Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -1023,11 +1121,30 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
 						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
@@ -1168,6 +1285,7 @@ Response Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -1175,11 +1293,30 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
 						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
@@ -1193,6 +1330,7 @@ Response Body:
 					"phone": "+919876543210"
 
 				}
+
 			}],
 			"quote": {
 				"price": {
@@ -1425,6 +1563,7 @@ Response Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -1432,11 +1571,30 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
 						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
@@ -1450,6 +1608,7 @@ Response Body:
 					"phone": "+919876543210"
 
 				}
+
 			}],
 			"quote": {
 				"price": {
@@ -1605,6 +1764,7 @@ Response Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -1612,11 +1772,30 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
 						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
@@ -1630,6 +1809,7 @@ Response Body:
 					"phone": "+919876543210"
 
 				}
+
 			}],
 			"quote": {
 				"price": {
@@ -1876,6 +2056,7 @@ Response Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -1883,11 +2064,30 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
 						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
 						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
@@ -1901,6 +2101,7 @@ Response Body:
 					"phone": "+919876543210"
 
 				}
+
 			}],
 			"quote": {
 				"price": {
@@ -1987,7 +2188,10 @@ Request Body:
 		"update_target": "fulfillments",
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-			 "provider": {
+			"descriptor": {
+				"name": "Example HSPA"
+			},
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
 			},
 
@@ -2010,6 +2214,7 @@ Request Body:
 			"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -2017,13 +2222,32 @@ Request Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
-						"timestamp": "2022-04-21T08:00:00Z+5:30"
+						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
-						"timestamp": "2022-04-21T18:00:00Z+5:30"
+						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
 				},
 				"customer": {
@@ -2101,7 +2325,6 @@ Request Body:
 		}
 	}
 }
-	
 ``` 
 ### On_Update 
 Response Body:
@@ -2160,9 +2383,10 @@ Response Body:
 					"available": "1"
 				}
 			}],
-			"fulfillments": [{
+	"fulfillments": [{
 				"id": "2",
 				"type": "AT-HOME-TEST",
+				"tracking": false,
 				"agent": {
 					"id": "uhi://hpr?id=6486",
 					"name": "Shruthi",
@@ -2170,13 +2394,32 @@ Response Body:
 					"image": "https://image/of/person.png"
 				},
 				"start": {
+					"location": {
+						"id": "niddhi-diagnostic",
+						"descriptor": {
+							"name": "Niddhi Diagnostic Jainagar"
+						},
+						"gps": "12.9349377,77.6055586"
+					},
 					"time": {
-						"timestamp": "2022-04-21T08:00:00Z+5:30"
+						"timestamp": "2022-04-20T08:00:00Z+5:30"
 					}
 				},
 				"end": {
+					"location": {
+						"gps": "12.914028, 77.638698",
+						"address": {
+							"door": "21A",
+							"name": "ABC Apartments",
+							"locality": "HSR Layout",
+							"city": "Bengaluru",
+							"state": "Karnataka",
+							"country": "India",
+							"area_code": "560102"
+						}
+					},
 					"time": {
-						"timestamp": "2022-04-21T18:00:00Z+5:30"
+						"timestamp": "2022-04-20T18:00:00Z+5:30"
 					}
 				},
 				"customer": {
@@ -2188,6 +2431,7 @@ Response Body:
 					"phone": "+919876543210"
 
 				}
+
 			}],
 			"quote": {
 				"price": {
