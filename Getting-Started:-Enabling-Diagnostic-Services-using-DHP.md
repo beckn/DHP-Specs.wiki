@@ -1281,9 +1281,6 @@ Request Body:
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
-				"descriptor": {
-					"name": "Niddhi Diagnostics Jayanagar"
-				}
 			},
 
 			"items": [{
@@ -1967,7 +1964,7 @@ Response Body:
 }
 
 ```
-### Update 
+### Update (reschedule after confirmed booking)
 User logs into the EUA and reschedules the diagnostic service (order).
 
 Request Body:
@@ -1990,10 +1987,7 @@ Request Body:
 		"update_target": "fulfillments",
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-			"descriptor": {
-				"name": "Example HSPA"
-			},
-			"provider": {
+			 "provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
 			},
 
@@ -2109,8 +2103,7 @@ Request Body:
 }
 	
 ``` 
-### On_Update (reschedule after confirmed booking)
-
+### On_Update 
 Response Body:
 ``` json
 
