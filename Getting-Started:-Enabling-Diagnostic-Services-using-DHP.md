@@ -674,115 +674,115 @@ Response Body:
  ```json
 {
 "context": {
-      "domain": "dhp:diagnostics",
-      "country":"IND",
-      "city":"std:080",
-      "action":"on_select",
-      "core_version": "0.7.1",
-      "bap_id": "exampleapp.io/",
-      "bap_uri": "https://api.exampleapp.io/dhp/v0/",
-      "bpp_id": "examplehspa.io",
-      "bpp_uri": "https://api.examplehspa.io/dhp/v0/",
-      "message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
-      "timestamp": "2021-03-23T10:00:40.065Z"
-	},
-	"message": {
-		"order": {
-			"descriptor": {
-				"name": "Example HSPA"
-			},
-			"providers": [{
-				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
-				"descriptor": {
-					"name": "Niddhi Diagnostics Jayanagar"
-				},
-				"locations": [{
-					"id": "niddhi-jaynagar",
-					"gps": "22.343434,77.4534353",
-					"address": {
-						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
-					}
-				}]
-			}],
-			"categories": [{
-				"id": "lab",
-				"descriptor": {
-					"name": "Lab"
-				}
-			}],
-			"items": [{
-				"id": "2",
-				"descriptor": {
-					"name": "Fasting Blood Sugar Test",
-					"code": "<code>"
-				},
-				"category_id": "lab",
-				"fulfillment_id": "2",
-				"price": {
-					"currency": "INR",
-					"value": "1000"
-				},
-				"quantity": {
-					"available": "1"
-				}
-			}],
-			"fulfillments": [{
-				"id": "2",
-				"type": "AT-HOME-TEST",
-				"agent": {
-					"id": "uhi://hpr?id=6486",
-					"name": "Shruthi",
-					"gender": "Female",
-					"image": "https://image/of/person.png"
-				},
-				"start": {
-					"time": {
-						"timestamp": "2022-04-20T08:00:00Z+5:30"
-					}
-				},
-				"end": {
-					"time": {
-						"timestamp": "2022-04-20T18:00:00Z+5:30"
-					}
-				}
-			}],
-			"quote": {
-				"price": {
-					"value": "1500",
-					"currency": "INR"
-				},
-				"breakup": [{
-						"title": "Fasting Blood Sugar Test",
-						"price": {
-							"value": "1000",
-							"currency": "INR"
-						}
-					},
-					{
-						"title": "CGST @ 5%",
-						"price": {
-							"value": "50",
-							"currency": "INR"
-						}
-					},
-					{
-						"title": "SGST @ 5%",
-						"price": {
-							"value": "50",
-							"currency": "INR"
-						}
-					},
-					{
-						"title": "At-HOME Test Fee",
-						"price": {
-							"value": "400",
-							"currency": "INR"
-						}
-					}
-				]
-			}
-		}
-	}
+     "domain": "dhp:diagnostics",
+     "country":"IND",
+     "city":"std:080",
+     "action":"on_select",
+     "core_version": "0.7.1",
+     "bap_id": "exampleapp.io/",
+     "bap_uri": "https://api.exampleapp.io/dhp/v0/",
+     "bpp_id": "examplehspa.io",
+     "bpp_uri": "https://api.examplehspa.io/dhp/v0/",
+     "message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
+     "timestamp": "2021-03-23T10:00:40.065Z"
+   },
+   "message": {
+   	"order": {
+   		"descriptor": {
+   			"name": "Example HSPA"
+   		},
+   		"provider": {
+   			"id": "289edce4-d002-4962-b311-4c025e22b4f6",
+   			"descriptor": {
+   				"name": "Niddhi Diagnostics Jayanagar"
+   			},
+   			"locations": [{
+   				"id": "niddhi-jaynagar",
+   				"gps": "22.343434,77.4534353",
+   				"address": {
+   					"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
+   				}
+   			}]
+   		},
+   		"categories": [{
+   			"id": "lab",
+   			"descriptor": {
+   				"name": "Lab"
+   			}
+   		}],
+   		"items": [{
+   			"id": "2",
+   			"descriptor": {
+   				"name": "Fasting Blood Sugar Test",
+   				"code": "<code>"
+   			},
+   			"category_id": "lab",
+   			"fulfillment_id": "2",
+   			"price": {
+   				"currency": "INR",
+   				"value": "1000"
+   			},
+   			"quantity": {
+   				"available": "1"
+   			}
+   		}],
+   		"fulfillments": [{
+   			"id": "2",
+   			"type": "AT-HOME-TEST",
+   			"agent": {
+   				"id": "uhi://hpr?id=6486",
+   				"name": "Shruthi",
+   				"gender": "Female",
+   				"image": "https://image/of/person.png"
+   			},
+   			"start": {
+   				"time": {
+   					"timestamp": "2022-04-20T08:00:00Z+5:30"
+   				}
+   			},
+   			"end": {
+   				"time": {
+   					"timestamp": "2022-04-20T18:00:00Z+5:30"
+   				}
+   			}
+   		}],
+   		"quote": {
+   			"price": {
+   				"value": "1500",
+   				"currency": "INR"
+   			},
+   			"breakup": [{
+   					"title": "Fasting Blood Sugar Test",
+   					"price": {
+   						"value": "1000",
+   						"currency": "INR"
+   					}
+   				},
+   				{
+   					"title": "CGST @ 5%",
+   					"price": {
+   						"value": "50",
+   						"currency": "INR"
+   					}
+   				},
+   				{
+   					"title": "SGST @ 5%",
+   					"price": {
+   						"value": "50",
+   						"currency": "INR"
+   					}
+   				},
+   				{
+   					"title": "At-HOME Test Fee",
+   					"price": {
+   						"value": "400",
+   						"currency": "INR"
+   					}
+   				}
+   			]
+   		}
+   	}
+   }
 }
 ```
 
@@ -810,7 +810,7 @@ Response Body:
 			"descriptor": {
 				"name": "Example HSPA"
 			},
-			"providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -822,7 +822,7 @@ Response Body:
 						"full": "Niddhi Diagnotics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -973,12 +973,12 @@ Response Body:
 	},
 	"message": {
 		"order": {
-			"id": "26492",
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"state": "INVOICED",
 			"descriptor": {
 				"name": "Example HSPA"
 			},
-			"providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -990,7 +990,7 @@ Response Body:
 						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -1130,8 +1130,7 @@ Response Body:
 	"message": {
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-			"state": "INITIATED",
-			"providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -1143,7 +1142,7 @@ Response Body:
 						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -1280,12 +1279,12 @@ Request Body:
 	"message": {
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-	                  "providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
 				}
-			}],
+			},
 
 			"items": [{
 				"id": "2",
@@ -1391,7 +1390,7 @@ Response Body:
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"state": "BOOKED",
-			"providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -1403,7 +1402,7 @@ Response Body:
 						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -1536,9 +1535,16 @@ Request Body:
 		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
 		"timestamp": "2021-03-23T10:00:40.065Z"
 	},
-  "message": {
-    "order_id": "e0e0363d-78ed-4532-a641-6a5a8942bea9"
-  }
+	"message": {
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+			}
+		}
+	}
+}
+
 
 ``` 
 ### On_Status
@@ -1564,7 +1570,7 @@ Response Body:
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"state": "BOOKED",
-			"providers": [{
+			"provider":{
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -1576,7 +1582,7 @@ Response Body:
 						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -1711,12 +1717,13 @@ Request Body:
 		"timestamp": "2021-03-23T10:00:40.065Z"
 	},
 	"message": {
-        "rating_category":"provider",
-        "id": "289edce4-d002-4962-b311-4c025e22b4f6",
-        "value": 5
-    }
+		"rating_category": "provider",
+		"value": 5,
+		"provider": {
+			"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+		}
+	}
 }
-
 ```
 
 ### On_Rating Acknowledgement returned by HSPA
@@ -1767,11 +1774,15 @@ Request Body:
 		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
 		"timestamp": "2021-03-23T10:00:40.065Z"
 	},
-    "message": {
-        "order_id": "e0e0363d-78ed-4532-a641-6a5a8942bea9"
-    }
+	"message": {
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+			}
+		}
+	}
 }
-
 ```
 #### Cancellation with Reason
 User logs into the EUA to cancel order with reason.
@@ -1793,10 +1804,15 @@ Request Body:
 		"message_id": "85a422c4-2867-4d72-b5f5-d31588e2f7c5",
 		"timestamp": "2021-03-23T10:00:40.065Z"
 	},
-   "message": {
-        "order_id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
-        "cancellation_reason_id": "reason_3"
-    }
+	"message": {
+		"cancellation_reason_id": "reason_3",
+		"order": {
+			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
+			"provider": {
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
+			}
+		}
+	}
 }
 
 ```
@@ -1825,7 +1841,7 @@ Response Body:
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"state": "CANCELLED",
-			"providers": [{
+			"provider": {
 				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
 				"descriptor": {
 					"name": "Niddhi Diagnostics Jayanagar"
@@ -1837,7 +1853,7 @@ Response Body:
 						"full": "Niddhi Diagnostics, Jayanagar, Bangalore, 560063"
 					}
 				}]
-			}],
+			},
 			"categories": [{
 				"id": "lab",
 				"descriptor": {
@@ -1949,6 +1965,7 @@ Response Body:
 		}
 	}
 }
+
 ```
 ### Update 
 User logs into the EUA and reschedules the diagnostic service (order).
