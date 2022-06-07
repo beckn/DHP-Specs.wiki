@@ -1418,7 +1418,7 @@ Request Body:
 		"order": {
 			"id": "e0e0363d-78ed-4532-a641-6a5a8942bea9",
 			"provider": {
-				"id": "289edce4-d002-4962-b311-4c025e22b4f6",
+				"id": "289edce4-d002-4962-b311-4c025e22b4f6"
 			},
 
 			"items": [{
