@@ -125,23 +125,10 @@ User logs into an EUA and searches for diagnostic services in a city.
       "bap_uri":"https://api.exampleapp.io/dhp/v0/",
       "message_id":"5ac3dd78-829e-4c7d-9139-a15adbb582cc",
       "timestamp":"2021-03-23T10:00:40.065Z"
-   },
-   "message":{
-      "intent":{
-         "provider":{
-            "locations":[
-               {
-                  "city":{
-                     "code":"std:080"
-                  }
-               }
-            ]
-         }
-      }
    }
 }
 ```
-
+<code> *Comment: The search for services in a city can be performed by sending the context body with the city value set to a particular city. No further message body needs to be sent. Based on this search query, the gateway will broadcast this search to all HSPAs in the city.* </code>
 
 #### 5. Search by Diagnostic Test Name
 User logs into an EUA and searches for diagnostic services based on diagnostic test name. 
