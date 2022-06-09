@@ -243,11 +243,11 @@ Request Body:
             "descriptor":{
                "name":"Blood Sugar Level"
             }
+         },
+         "fulfillment":{
+             "type":"AT-HOME-TEST"
          }
       }
-   },
-   "fulfillment":{
-      "type":"AT-HOME-TEST"
    }
 }
 ```
@@ -273,12 +273,12 @@ Request Body:
             "descriptor":{
                "name":"Blood Sugar Level"
             }
+         },
+            "fulfillment":{
+                "type":"WALK-IN"
+            }
          }
       }
-   },
-   "fulfillment":{
-      "type":"WALK-IN"
-   }
 }
 ```
 #### 8.2. Search for Nearby Diagnostic Services
@@ -304,9 +304,7 @@ Request Body:
             "descriptor":{
                "name":"Blood Sugar Level"
             }
-         }
-      }
-   },
+         },
    "fulfillment":{
       "end":{
          "location":{
@@ -314,6 +312,8 @@ Request Body:
          }
       }
    }
+ }
+}
 }
 ```
 
