@@ -1874,7 +1874,7 @@ Response Body:
 ```
 ### Rating 
 #### Rating Diagnostic Service Provider
-User can rate the Dianostic provider using EUA.
+User can rate the diagnostic service provider using EUA.
 
 Request Body:
 ``` json
