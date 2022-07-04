@@ -59,8 +59,7 @@ post:
         action: search
         core_version: 0.9.3-draft
         bap_id: dhp_consumer.example.com
-        bap_uri: https://dhp_provider.example-hsp.com/api/v0/0.9.3-draft/
-        transaction_id: '1239890342'
+        bap_uri: https://dhp_consumer.example-hsp.com/api/v0/
         message_id: '123793824'
         timestamp: '2021-03-23T10:00:40.065Z'
       message:
@@ -93,6 +92,10 @@ post:
         city: std:080
         action: on_search
         core_version: 0.7.1
+        bap_id: dhp_consumer.example.com
+        bap_uri: https://dhp_consumer.example-hsp.com/api/v0/
+        bpp_id: dhp_provider.example.com
+        bpp_uri: https://dhp_provider.example-hsp.com/api/v0/
         message_id: 85a422c4-2867-4d72-b5f5-d31588e2f7c5
         timestamp: '2021-03-23T10:00:40.065Z'
       message:
