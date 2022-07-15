@@ -6,7 +6,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 ```
 {
     "context": {
-	"domain": "dhp:ambulance",
+	"domain": "<category code for ambulance services>",
 	"country": "IND",
 	"city": "std:080",
 	"action": "search",
@@ -24,7 +24,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 ```
 {
     "context": {
-	"domain": "dhp:ambulance",
+	"domain": "<category code for ambulance services>",
 	"country": "IND",
 	"city": "std:080",
 	"action": "search",
@@ -54,7 +54,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 ```
 {
     "context": {
-	"domain": "dhp:ambulance",
+	"domain": "<category code for ambulance services>",
 	"country": "IND",
 	"city": "std:080",
 	"action": "search",
@@ -77,7 +77,6 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
             },
             "end" : {
                 "location" : {
-                    "id" : "<health facility code>",
                     "gps" : "22.124362, 77.989879",
                     "address" : {
                         "full" : "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
@@ -94,7 +93,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 ```
 {
     "context": {
-        "domain": "dhp:ambulance",
+        "domain": "<category code for ambulance services>",
         "country": "IND",
         "city": "std:080",
         "action": "on_search",
@@ -148,27 +147,43 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
                     "fulfillments": [
                         {
                             "id": "1",
-                            "type" : "EMERGENCY-PICKUP",
-                            "end" : {
-                                "location" : {
-                                    "gps" : "11.263658,77.848587",
-                                    "address" : {
-                                        "full" : "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
+                            "type": "EMERGENCY-PICKUP",
+                            "start": {
+                                "location": {
+                                    "gps": "22.938749, 77.987293",
+                                    "address": {
+                                        "full": "No 7, Buck Street, 22nd Cross, 7th Avenue, Banglore, 560068"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "location": {
+                                    "gps": "11.263658,77.848587",
+                                    "address": {
+                                        "full": "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
                                     }
                                 }
                             }
                         },
                         {
                             "id": "2",
-                            "type" : "HOSPITAL-DROP"
+                            "type": "HOSPITAL-DROP",
+                            "start": {
+                                "location": {
+                                    "gps": "22.938749, 77.987293",
+                                    "address": {
+                                        "full": "No 7, Buck Street, 22nd Cross, 7th Avenue, Banglore, 560068"
+                                    }
+                                }
+                            }
                         }
                     ],
-                    "payments" : [
+                    "payments": [
                         {
-                            "type" : "ON-ORDER"
+                            "type": "ON-ORDER"
                         },
                         {
-                            "type" : "ON-FULFILLMENT"
+                            "type": "ON-FULFILLMENT"
                         }
                     ]
                 }
