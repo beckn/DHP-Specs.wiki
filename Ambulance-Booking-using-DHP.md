@@ -195,12 +195,12 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
 
 ## Booking Flows
 
-### Getting a quote for a hospital drop
+### Selecting the desired service (hospital drop) - (select)
 
 ```
 {
     "context": {
-        "domain": "dhp:ambulance",
+        "domain": "<category code for ambulance services>",
         "country": "IND",
         "city": "std:080",
         "action": "select",
@@ -232,7 +232,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
             ],
             "fulfillment": {
                 "id" : "2",
-                "type": "HF-DROP",
+                "type": "HOSPITAL-DROP",
                 "start": {
                     "location": {
                         "gps": "22.938749, 77.9872932",
