@@ -319,7 +319,7 @@ Request Body:
 
 ### On_Search Responses
 
-#### 1. On_Search Response when an agent is assigned for at-home lab sample collection.
+#### 1. On_Search Response for at-home lab sample collection.
 Let us consider a search query, where the user logs into the EUA and searches for a diagnostice service from a specific diagnostic facility and whether the user wants the specimen sample to be collected by the agent from home.  The response to this query will be sent via on_search and will contain all tests related to the diagnostic search made and whether the sample can be collected from the users home by an agent. 
 
 
@@ -422,12 +422,6 @@ Let us consider a search query, where the user logs into the EUA and searches fo
             {
                "id":"1",
                "type":"AT-HOME-TEST",
-               "agent":{
-                  "id":"6486",
-                  "name":"Prashanth",
-                  "gender":"male",
-                  "image":"https://image/of/person.png"
-               },
                "start":{
                   "time":{
                      "timestamp":"2022-04-20T08:00:00Z+5:30"
@@ -442,12 +436,6 @@ Let us consider a search query, where the user logs into the EUA and searches fo
             {
                "id":"2",
                "type":"AT-HOME-TEST",
-               "agent":{
-                  "id":"uhi://hpr?id=6486",
-                  "name":"Shruthi",
-                  "gender":"Female",
-                  "image":"https://image/of/person.png"
-               },
                "start":{
                   "time":{
                      "timestamp":"2022-04-20T08:00:00Z+5:30"
@@ -465,7 +453,7 @@ Let us consider a search query, where the user logs into the EUA and searches fo
 }
 
 ```
-#### 2. On_Search Response for a walk-in diagnostic service when an agent is not assigned any form of at-home lab sample collection
+#### 2. On_Search Response for a walk-in diagnostic service at the diagnostic lab
 
 Response Body:
  ```json
@@ -716,12 +704,6 @@ Response Body:
    		"fulfillments": [{
    			"id": "2",
    			"type": "AT-HOME-TEST",
-   			"agent": {
-   				"id": "uhi://hpr?id=6486",
-   				"name": "Shruthi",
-   				"gender": "Female",
-   				"image": "https://image/of/person.png"
-   			},
    			"start": {
    				"time": {
    					"timestamp": "2022-04-20T08:00:00Z+5:30"
@@ -1101,12 +1083,6 @@ Response Body:
 				"id": "2",
 				"type": "AT-HOME-TEST",
 				"tracking": false,
-				"agent": {
-					"id": "uhi://hpr?id=6486",
-					"name": "Shruthi",
-					"gender": "Female",
-					"image": "https://image/of/person.png"
-				},
 				"start": {
 					"location": {
 						"id": "niddhi-diagnostic",
@@ -1273,12 +1249,6 @@ Response Body:
 				"id": "2",
 				"type": "AT-HOME-TEST",
 				"tracking": false,
-				"agent": {
-					"id": "uhi://hpr?id=6486",
-					"name": "Shruthi",
-					"gender": "Female",
-					"image": "https://image/of/person.png"
-				},
 				"start": {
 					"location": {
 						"id": "niddhi-diagnostic",
