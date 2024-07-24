@@ -71,15 +71,15 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
                 "location" : {
                     "gps" : "22.938749, 77.9872932",
                     "address" : {
-                        "full" : "No 7, Buck Street, 22nd Cross, 7th Main, Banglore, 560068"
+                        "full" : "No 234, Main Street, 25th Cross, 7th Main, Banglore, 560068"
                     }
                 }
             },
             "end" : {
                 "location" : {
-                    "gps" : "22.124362, 77.989879",
+                    "gps" : "22.1432, 77.456879",
                     "address" : {
-                        "full" : "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
+                        "full" : "Example Hospitals, 47, Frazer Town, 15th Cross, 18th Main, Banglore, 560012"
                     }
                 }
             }
@@ -104,13 +104,13 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
     "message": {
         "catalog": {
             "bpp/descriptor": {
-                "name": "Max Hospitals"
+                "name": "Example Hospitals"
             },
             "bpp/providers": [
                 {
                     "id": "1",
                     "descriptor": {
-                        "name": "Max Hospitals Ambulance Services"
+                        "name": "Example Hospitals Ambulance Services"
                     },
                     "locations": [
                         {
@@ -160,7 +160,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
                                 "location": {
                                     "gps": "11.263658,77.848587",
                                     "address": {
-                                        "full": "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
+                                        "full": "Example Hospitals, 34, Frazer Town, 14th Cross, 18th Main, Banglore, 560012"
                                     }
                                 }
                             }
@@ -217,7 +217,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
             "provider": {
                 "id" : "1",
                 "descriptor": {
-                    "name": "Max Hospitals Ambulance Services"
+                    "name": "Example Hospitals Ambulance Services"
                 }
             },
             "items": [
@@ -246,7 +246,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
                         "id": "<health facility code>",
                         "gps": "22.124362, 77.989879",
                         "address": {
-                            "full": "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
+                            "full": "Example Hospitals, 34, Frazer Town, 14th Cross, 18th Main, Banglore, 560012"
                         }
                     }
                 }
@@ -282,7 +282,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
             "provider": {
                 "id" : "1",
                 "descriptor": {
-                    "name": "Max Hospitals Ambulance Services"
+                    "name": "Example Hospitals Ambulance Services"
                 }
             },
             "items": [
@@ -311,7 +311,7 @@ Booking an ambulance is an important and a very fundamental use-case in healthca
                         "id": "<health facility code>",
                         "gps": "22.124362, 77.989879",
                         "address": {
-                            "full": "Max Hospitals, 23, Frazer Town, 12th Cross, 16th Main, Banglore, 560012"
+                            "full": "Example Hospitals, 34, Frazer Town, 14th Cross, 18th Main, Banglore, 560012"
                         }
                     }
                 },
