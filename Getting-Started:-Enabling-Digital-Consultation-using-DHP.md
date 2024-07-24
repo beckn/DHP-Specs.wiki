@@ -105,7 +105,7 @@ post:
           providers:
             - id: 289edce4-d002-4962-b311-4c025e22b4f6
               descriptor:
-                name: MAX Hospitals
+                name: Example Hospitals
               categories:
                 - id: '1'
                   descriptor:
@@ -247,7 +247,7 @@ post:
           provider:
             id: '1'
             descriptor:
-              name: MAX Hospitals
+              name: Example Hospitals
           items:
             - id: '1'
               descriptor:
@@ -344,7 +344,7 @@ post:
           provider:
             id: '1'
             descriptor:
-              name: MAX Hospitals
+              name: Example Hospitals
           items:
             - id: '1'
               descriptor:
@@ -467,7 +467,7 @@ post:
           provider:
             id: '1'
             descriptor:
-              name: MAX Hospitals
+              name: Example Hospitals
           state: PROVISIONALLY_BOOKED
           items:
             - id: '1'
@@ -565,7 +565,7 @@ post:
           provider:
             id: '1'
             descriptor:
-              name: MAX Hospitals
+              name: Example Hospitals
           state: PROVISIONALLY_BOOKED
           items:
             - id: '1'
